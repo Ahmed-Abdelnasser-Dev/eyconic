@@ -1,0 +1,29 @@
+import 'package:eyconic/core/di/auth_di.dart' as core_di;
+import 'package:eyconic/shared/widgets/navbar/main_scaffold.dart';
+import 'package:eyconic/shared/widgets/navbar/bottom_nav_viewmodel.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // Start the wireless server service and keep it running
+  runApp(const MainApp());
+}
+
+class MainApp extends StatelessWidget {
+  const MainApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => BottomNavViewModel()),
+        ...core_di.authProviders,
+      ],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: const MainScaffold(),
+      ),
+    );
+  }
+}
