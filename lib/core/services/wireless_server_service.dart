@@ -8,6 +8,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:eyconic/shared/api/api_client.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:google_generative_ai/google_generative_ai.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class PermissionsService {
   static Future<bool> requestNetworkPermissions() async {
@@ -284,14 +285,13 @@ class WirelessServerService {
 }
 
 class GeminiHelper {
-  static const String _apiKey = 'AIzaSyASFYkkr43Sa4sPp9ynGtmbWkl-HM1Z6eM';
-
   static Future<String> generateFromImage(
     Uint8List imageBytes,
     String prompt,
   ) async {
     try {
-      final model = GenerativeModel(model: 'gemini-2.0-flash', apiKey: _apiKey);
+      final apiKey = dotenv.env['API_KEY'] ?? '';
+      final model = GenerativeModel(model: 'gemini-2.0-flash', apiKey: apiKey);
       final imagePart = DataPart('image/jpg', imageBytes);
       final response = await model.generateContent([
         Content.multi([TextPart(prompt), imagePart]),
@@ -305,7 +305,8 @@ class GeminiHelper {
 
   static Future<String> generateFromText(String prompt) async {
     try {
-      final model = GenerativeModel(model: 'gemini-2.0-flash', apiKey: _apiKey);
+      final apiKey = dotenv.env['API_KEY'] ?? '';
+      final model = GenerativeModel(model: 'gemini-2.0-flash', apiKey: apiKey);
       final response = await model.generateContent([Content.text(prompt)]);
       return response.text ?? "No response from Gemini.";
     } catch (e) {

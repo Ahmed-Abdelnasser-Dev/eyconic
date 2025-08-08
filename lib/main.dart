@@ -3,10 +3,12 @@ import 'package:eyconic/shared/widgets/navbar/main_scaffold.dart';
 import 'package:eyconic/shared/widgets/navbar/bottom_nav_viewmodel.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Start the wireless server service and keep it running
+  await dotenv.load(fileName: ".env");
   runApp(const MainApp());
 }
 
